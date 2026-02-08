@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Can I Take You on a Date?</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      overflow: hidden;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 20px;
+      font-size: 18px;
+      position: absolute;
+      border: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    #yes {
+      position: static;
+      background-color: #ff5cad;
+      color: white;
+    }
+    #no, #maybe {
+      background-color: #f0f0f0;
+    }
+    #heartPage {
+      display: none;
+      background-color: pink;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 999;
+      color: white;
+      font-family: 'Comic Sans MS', cursive;
+    }
+    #heartPage h1 {
+      font-size: 60px;
+      margin-top: 25%;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Can you be my Valentine? 🥺👉👈</h1>
+  <br><br>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 🙅‍♀️</button>
+  <button id="maybe">Maybe 🤔</button>
+
+  <div id="heartPage">
+    <h1>💗 Mwehehehehehe 💗</h1>
+    <p>Valentine date it is 🥰</p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const maybeBtn = document.getElementById("maybe");
+    const yesBtn = document.getElementById("yes");
+    const heartPage = document.getElementById("heartPage");
+
+    function moveButton(btn) {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener("mouseover", () => moveButton(noBtn));
+    maybeBtn.addEventListener("mouseover", () => moveButton(maybeBtn));
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = "";
+      document.body.appendChild(heartPage);
+      heartPage.style.display = "block";
+    });
+  </script>
+</body>
+</html>
